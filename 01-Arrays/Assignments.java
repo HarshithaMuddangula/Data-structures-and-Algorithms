@@ -25,10 +25,10 @@ public class Assignments {
     static int[] targetArray(int[] nums,int[] index) {
         ArrayList<Integer> list = new ArrayList<>();
         int[] target = new int[nums.length];
-        for (int i = 0; i < nums.length; i++) {
+        for (int i : nums) {
             list.add(index[i],nums[i]);
         }
-        for (int i = 0; i < nums.length; i++) {
+        for (int i : nums) {
             target[i] = list.get(i);
         }
         return target;
@@ -40,9 +40,7 @@ public class Assignments {
         for (int i = 0; i < nums.length; i++) {
             int count = 0;
             for (int j = 0; j < nums.length; j++) {
-                if( nums[j] < nums[i]){
-                    count++;
-                }
+                if( nums[j] < nums[i])  count++;
             }
           arr[i] = count;
         }
