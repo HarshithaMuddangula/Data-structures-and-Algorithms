@@ -1,61 +1,75 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Assignments1 {
     static void main() {
         Scanner in = new Scanner(System.in);
-        int[] nums = {1,2,3,1,2,3};
-        System.out.println(Arrays.toString(shuffleArray(nums,3)));
+//        String sentence = "abcdefghijklmnopqrstuvwxyz";
+//        System.out.println(pangram(sentence));            //true
+//        String[][] grid = {
+//                {"phone", "blue", "pixel"},
+//                {"computer", "silver", "lenovo"},
+//                {"phone", "gold", "iphone"}
+//        };
+//        ArrayList<ArrayList<String>> items = new ArrayList<>();
+//        for (int i = 0; i < grid.length; i++) {
+//            ArrayList<String> row = new ArrayList<>();
+//            for (int j = 0; j < grid[i].length; j++) {
+//                row.add(grid[i][j]);
+//            }
+//            items.add(row);
+//        }
+//        System.out.println(items);
+//        System.out.println(matchingRule(items,"color","silver"));     //1
+//        int[] gain = {-5,1,5,0,-7};
+//        System.out.println(bikerAltitude(gain));          //1
+
+
     }
-    static int[] targetArray(int[] nums,int[] index){
-        ArrayList<Integer> list = new ArrayList<>();
-        int[] target = new int[nums.length];
-        for (int i = 0; i < nums.length; i++) {
-            list.add(index[i],nums[i]);
+    //832. Flipping an Image
+//    static int[][] imageFlip(int[][] arr){
+//
+//    }
+    //1732. Find the Highest Altitude
+    static int bikerAltitude(int[] gain){
+        int currentAltitude = 0;
+        int maxAltitude = 0;
+        for (int i = 0; i < gain.length; i++) {
+            currentAltitude += gain[i];
+            if(currentAltitude > maxAltitude) maxAltitude = currentAltitude;
         }
-        for (int i = 0; i < nums.length; i++) {
-            target[i] = list.get(i);
-        }
-        return target;
+        return maxAltitude;
     }
-    static int[] smallerNumbers(int[] nums){
-        int[] arr = new int[nums.length];
-        for (int i = 0; i < nums.length; i++) {
-            int count = 0;
-            for (int j = 0; j < nums.length; j++) {
-                if(nums[i] < nums[j] && i != j) count++;
-            }
-            arr[i] = count;
-        }
-        return arr;
-    }
-    static int goodPairs(int[] nums){
+    //1773. Count Items Matching a Rule
+    static int matchingRule(ArrayList<ArrayList<String>> items,String ruleKey,String ruleValue){
+        int index;
+        if(ruleKey.equals("type")) index = 0;
+        else if (ruleKey.equals("color")) index = 1;
+        else index = 2;
         int count = 0;
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i+1; j < nums.length; j++) {
-                if(nums[i] == nums[j]) count++;
-            }
+        for (int i = 0; i < items.size(); i++) {
+            if(items.get(i).get(index).equals(ruleValue)) count++;
         }
         return count;
     }
-    static ArrayList<Boolean> candy(int[] nums,int extra){
-        ArrayList<Boolean> arr = new ArrayList<>();
-        int max= 0;
-        for (int i:nums) {
-            if(nums[i] > max) max = nums[i];
+    //1832. Check if the Sentence Is Pangram
+    static boolean pangram(String sentence){
+        if(sentence.length() < 26) return false;
+        boolean[] seen = new boolean[26];
+        for (int i = 0; i < sentence.length(); i++) {
+            char ch = sentence.charAt(i);
+            int index = ch - 'a';
+            seen[index] = true;
         }
-        for (int i : nums) {
-            arr.add(nums[i] + extra >= max);
+        for (int i = 0; i < seen.length; i++) {
+            if(!seen[i]) return false;
         }
-        return arr;
+        return true;
+
     }
-    static int[] shuffleArray(int[] nums,int n){
-        int[] arr = new int[n*2];
-        for (int i = 0; i < n; i++) {
-            arr[2 * i] = nums[i];
-            arr[2 * i + 1] = nums[i + n];
-        }
-        return arr;
+
     }
-}
+
+
